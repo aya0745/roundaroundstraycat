@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>roundaroundstraycat — Adopsi Kucing Jalanan</title>
+  <meta name="description" content="Platform interaktif adopsi stray cat roundaroundstraycat. Isi data diri, pilih sahabat berbulu, dan beri mereka rumah yang hangat." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Decorative subtle background texture -->
+  <div class="bg-grain" aria-hidden="true"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brandHomeBtn" aria-label="Beranda roundaroundstraycat">
+        <span class="brand-logo" aria-hidden="true">
+          <!-- Custom Cat Logo SVG (roundaroundstraycat) -->
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="cat-logo-svg">
+            <circle cx="32" cy="32" r="30" fill="#EFE9E0" stroke="#7A5C48" stroke-width="2.2" />
+            <!-- Curled cat tail wrapping around -->
+            <path d="M16 43C11 36 12 24 20 18" stroke="#A88B73" stroke-width="3.4" stroke-linecap="round" />
+            <path d="M47 45C52 39 52 29 47 23" stroke="#A88B73" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 0" />
+            <!-- Cat ears -->
+            <path d="M21 28L19 16L29 22" fill="#5C4738" stroke="#5C4738" stroke-width="2" stroke-linejoin="round" />
+            <path d="M43 28L45 16L35 22" fill="#5C4738" stroke="#5C4738" stroke-width="2" stroke-linejoin="round" />
+            <!-- Inner ears -->
+            <path d="M21.8 25L20.8 18.8L26.5 22.3Z" fill="#D5C5B5" />
+            <path d="M42.2 25L43.2 18.8L37.5 22.3Z" fill="#D5C5B5" />
+            <!-- Cat head -->
+            <ellipse cx="32" cy="32" rx="13.5" ry="11.5" fill="#5C4738" />
+            <!-- Soft muzzle patch -->
+            <ellipse cx="32" cy="35.5" rx="7.5" ry="5.5" fill="#EDE5DB" />
+            <!-- Eyes -->
+            <circle cx="26.5" cy="30.5" r="2" fill="#F6F2EC" />
+            <circle cx="37.5" cy="30.5" r="2" fill="#F6F2EC" />
+            <circle cx="26.8" cy="30.5" r="1" fill="#2F2824" />
+            <circle cx="37.8" cy="30.5" r="1" fill="#2F2824" />
+            <!-- Nose & smile -->
+            <path d="M30.5 34.2H33.5L32 36L30.5 34.2Z" fill="#8C6652" />
+            <path d="M29.2 37.3C30.2 38.4 31.4 38.4 32 37.2C32.6 38.4 33.8 38.4 34.8 37.3" stroke="#5C4738" stroke-width="1.4" stroke-linecap="round" />
+            <!-- Whiskers -->
+            <path d="M16 33L22.5 34M16 36.5L22.5 36" stroke="#8F877F" stroke-width="1.3" stroke-linecap="round" />
+            <path d="M48 33L41.5 34M48 36.5L41.5 36" stroke="#8F877F" stroke-width="1.3" stroke-linecap="round" />
+            <!-- Curled body -->
+            <path d="M21 43.5C23.5 48 40.5 48 43 43.5C40.5 40.5 23.5 40.5 21 43.5Z" fill="#6E6A66" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">roundaroundstraycat</span>
+          <span class="brand-sub">Adopsi Sahabat Jalanan</span>
+        </span>
+      </a>
+
+      <nav class="header-actions" aria-label="Navigasi langkah">
+        <span class="pill-status" id="headerStepLabel">Langkah 1 dari 3</span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="main-wrap">
+    <!-- Hero Intro Section (visible on steps 1 & 2, compact on step 3) -->
+    <section class="hero container" id="heroSection">
+      <div class="hero-card">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="paw-dot" aria-hidden="true">🐾</span>
+            <span>Tempat Pulang Kucing Terlantar</span>
+          </div>
+          <h1>Satu langkah kecil darimu, dunia baru bagi mereka.</h1>
+          <p class="hero-desc">
+            Di <strong>roundaroundstraycat</strong>, setiap kucing jalanan yang kami rawat punya cerita dan harapan.
+            Isi data dirimu, temukan kucing yang cocok di hati, dan jadilah rumah hangat untuk mereka.
+          </p>
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-primary" id="startAdoptBtn">
+              Mulai Isi Data Adopsi
+              <span aria-hidden="true">→</span>
+            </button>
+            <div class="hero-stats" aria-label="Statistik adopsi">
+              <span><strong>4</strong> Kucing Siap Adopsi</span>
+              <span class="sep" aria-hidden="true">•</span>
+              <span><strong>100%</strong> Steril &amp; Vaksin</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-emblem" aria-hidden="true">
+          <div class="emblem-ring">
+            <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg" class="hero-cat-illustration">
+              <circle cx="90" cy="90" r="82" fill="#EAE2D7" stroke="#C8BCB0" stroke-width="2" stroke-dasharray="6 6" />
+              <circle cx="90" cy="90" r="64" fill="#DFD5C8" />
+              <!-- Sleeping/sitting round stray cat motif -->
+              <path d="M52 126C39 112 41 85 57 72" stroke="#9A948D" stroke-width="7" stroke-linecap="round" />
+              <path d="M62 66L57 42L79 54" fill="#6E6A66" stroke="#5C4738" stroke-width="3" stroke-linejoin="round" />
+              <path d="M118 66L123 42L101 54" fill="#6E6A66" stroke="#5C4738" stroke-width="3" stroke-linejoin="round" />
+              <ellipse cx="90" cy="83" rx="34" ry="29" fill="#5C4738" />
+              <ellipse cx="90" cy="92" rx="19" ry="14" fill="#F6F2EC" />
+              <!-- Happy gentle eyes -->
+              <path d="M72 78C74.5 74.5 79.5 74.5 82 78" stroke="#F6F2EC" stroke-width="3" stroke-linecap="round" />
+              <path d="M98 78C100.5 74.5 105.5 74.5 108 78" stroke="#F6F2EC" stroke-width="3" stroke-linecap="round" />
+              <path d="M86 88H94L90 93L86 88Z" fill="#A88B73" />
+              <path d="M82 96C84.5 99 88 99 90 95.5C92 99 95.5 99 98 96" stroke="#5C4738" stroke-width="2.4" stroke-linecap="round" />
+              <!-- Paw prints -->
+              <ellipse cx="64" cy="122" rx="11" ry="8" fill="#A88B73" />
+              <ellipse cx="116" cy="122" rx="11" ry="8" fill="#A88B73" />
+              <path d="M75 122C80 128 100 128 105 122" stroke="#6E6A66" stroke-width="6" stroke-linecap="round" />
+            </svg>
+            <span class="floating-badge">roundaroundstraycat</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Stepper -->
+    <section class="stepper-section container" aria-label="Tahapan adopsi">
+      <ol class="stepper" id="stepper">
+        <li class="step-item is-active" data-step="1">
+          <button type="button" class="step-trigger" data-goto="1">
+            <span class="step-num">01</span>
+            <span class="step-label">
+              <strong>Data Diri</strong>
+              <small>Identitas pengadopsi</small>
+            </span>
+          </button>
+        </li>
+        <li class="step-connector" aria-hidden="true"></li>
+        <li class="step-item" data-step="2">
+          <button type="button" class="step-trigger" data-goto="2" disabled>
+            <span class="step-num">02</span>
+            <span class="step-label">
+              <strong>Pilih Kucing</strong>
+              <small>Temukan teman baru</small>
+            </span>
+          </button>
+        </li>
+        <li class="step-connector" aria-hidden="true"></li>
+        <li class="step-item" data-step="3">
+          <button type="button" class="step-trigger" data-goto="3" disabled>
+            <span class="step-num">03</span>
+            <span class="step-label">
+              <strong>Penutup</strong>
+              <small>Ucapan terima kasih</small>
+            </span>
+          </button>
+        </li>
+      </ol>
+    </section>
+
+    <!-- STEP 1: ADOPTER PERSONAL DATA FORM -->
+    <section class="stage container is-active" id="step-1" aria-labelledby="formHeading">
+      <div class="stage-grid-form">
+        <div class="panel form-panel">
+          <div class="panel-header">
+            <span class="step-badge">Langkah 01</span>
+            <h2 id="formHeading">Data Diri Pengadopsi</h2>
+            <p>Lengkapi informasi singkat di bawah ini supaya kami tahu calon keluarga terbaik untuk kucing kami.</p>
+          </div>
+
+          <form id="adopterForm" novalidate>
+            <div class="form-row two-col">
+              <div class="field" data-field="fullName">
+                <label for="fullName">Nama Lengkap <span class="req">*</span></label>
+                <input type="text" id="fullName" name="fullName" placeholder="Contoh: Raka Pratama" autocomplete="name" required />
+                <span class="field-error" id="err-fullName"></span>
+              </div>
+
+              <div class="field" data-field="phone">
+                <label for="phone">Nomor WhatsApp / Telepon <span class="req">*</span></label>
+                <input type="tel" id="phone" name="phone" placeholder="Contoh: 081234567890" autocomplete="tel" required />
+                <span class="field-error" id="err-phone"></span>
+              </div>
+            </div>
+
+            <div class="form-row two-col">
+              <div class="field" data-field="email">
+                <label for="email">Alamat Email <span class="req">*</span></label>
+                <input type="email" id="email" name="email" placeholder="Contoh: raka@email.com" autocomplete="email" required />
+                <span class="field-error" id="err-email"></span>
+              </div>
+
+              <div class="field" data-field="city">
+                <label for="city">Kota / Domisili <span class="req">*</span></label>
+                <input type="text" id="city" name="city" placeholder="Contoh: Bandung" autocomplete="address-level2" required />
+                <span class="field-error" id="err-city"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field" data-field="address">
+                <label for="address">Alamat Lengkap Tempat Tinggal <span class="req">*</span></label>
+                <input type="text" id="address" name="address" placeholder="Nama jalan, nomor rumah, kecamatan" autocomplete="street-address" required />
+                <span class="field-error" id="err-address"></span>
+              </div>
+            </div>
+
+            <div class="form-row two-col">
+              <div class="field">
+                <label>Lingkungan Tempat Tinggal</label>
+                <div class="pill-group" role="radiogroup" aria-label="Lingkungan tempat tinggal" id="housingGroup">
+                  <button type="button" class="choice-pill is-selected" data-value="Rumah Tapak">Rumah Tapak</button>
+                  <button type="button" class="choice-pill" data-value="Kos / Apartemen">Kos / Apartemen</button>
+                  <button type="button" class="choice-pill" data-value="Kontrakan">Kontrakan</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label>Pengalaman Merawat Kucing</label>
+                <div class="pill-group" role="radiogroup" aria-label="Pengalaman merawat kucing" id="experienceGroup">
+                  <button type="button" class="choice-pill is-selected" data-value="Baru Pertama Kali">Baru Pertama</button>
+                  <button type="button" class="choice-pill" data-value="Pernah Pelihara">Pernah Pelihara</button>
+                  <button type="button" class="choice-pill" data-value="Sedang Punya Kucing">Sudah Punya</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="reason">Alasan Ingin Mengadopsi <span class="opt">(Opsional)</span></label>
+                <textarea id="reason" name="reason" rows="3" placeholder="Ceritakan sedikit mengapa kamu ingin merawat kucing jalanan..."></textarea>
+                <div class="quick-chips" aria-label="Contoh alasan cepat">
+                  <button type="button" class="chip-fill" data-text="Ingin memberi rumah yang aman dan penuh kasih untuk kucing jalanan.">+ Beri rumah aman</button>
+                  <button type="button" class="chip-fill" data-text="Sudah siap merawat, memvaksin, dan menemani kucing setiap hari.">+ Siap merawat penuh</button>
+                  <button type="button" class="chip-fill" data-text="Butuh teman berbulu yang hangat di rumah.">+ Cari teman di rumah</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label class="checkbox-card" for="commitmentCheck">
+                <input type="checkbox" id="commitmentCheck" required />
+                <span>Saya berkomitmen untuk merawat, memberi makan layak, dan menyayangi kucing yang diadopsi tanpa menelantarkannya.</span>
+              </label>
+              <span class="field-error" id="err-commitment"></span>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-lg">
+                Lanjut Pilih Kucing
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Live Interactive Preview Card -->
+        <aside class="panel preview-panel" aria-label="Pratinjau kartu calon pengadopsi">
+          <div class="preview-card-header">
+            <span class="mini-cat-dot" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" width="20" height="20">
+                <path d="M5 10L4 4L9 7.5M19 10L20 4L15 7.5" stroke="#5C4738" stroke-width="1.8" stroke-linejoin="round" />
+                <ellipse cx="12" cy="13.5" rx="7.5" ry="6.2" fill="#EFE9E0" stroke="#5C4738" stroke-width="1.8" />
+                <circle cx="9.5" cy="12.5" r="1" fill="#5C4738" />
+                <circle cx="14.5" cy="12.5" r="1" fill="#5C4738" />
+                <path d="M11 15H13L12 16.2Z" fill="#8C6652" />
+              </svg>
+            </span>
+            <span>Kartu Calon Pengadopsi</span>
+          </div>
+
+          <div class="id-preview">
+            <div class="id-avatar" id="previewInitials">?</div>
+            <div class="id-meta">
+              <strong id="previewName">Nama Pengadopsi</strong>
+              <span id="previewCity">Kota belum diisi</span>
+            </div>
+          </div>
+
+          <dl class="id-details">
+            <div>
+              <dt>WhatsApp</dt>
+              <dd id="previewPhone">—</dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd id="previewEmail">—</dd>
+            </div>
+            <div>
+              <dt>Hunian</dt>
+              <dd id="previewHousing">Rumah Tapak</dd>
+            </div>
+            <div>
+              <dt>Pengalaman</dt>
+              <dd id="previewExperience">Baru Pertama Kali</dd>
+            </div>
+          </dl>
+
+          <div class="preview-note">
+            <strong>Catatan roundaroundstraycat:</strong>
+            <p>Setelah data terisi, kamu bisa langsung melihat daftar stray cat lengkap dengan foto, nama, dan karakter masing-masing.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- STEP 2: CAT SELECTION -->
+    <section class="stage container" id="step-2" aria-labelledby="catsHeading">
+      <div class="cats-top-bar">
+        <div>
+          <span class="step-badge">Langkah 02</span>
+          <h2 id="catsHeading">Pilih Kucing untuk Diadopsi</h2>
+          <p class="cats-greeting" id="catsGreeting">
+            Halo! Silakan pilih satu kucing yang paling cocok denganmu. Begitu kamu memilih, kami akan langsung memproses halaman konfirmasi.
+          </p>
+        </div>
+        <button type="button" class="btn btn-ghost" id="backToFormBtn">
+          ← Ubah Data Diri
+        </button>
+      </div>
+
+      <!-- Interactive Filter Bar -->
+      <div class="filter-bar" role="region" aria-label="Filter kucing">
+        <div class="filter-pills" id="catFilterPills">
+          <button type="button" class="filter-pill is-active" data-filter="all">Semua Kucing</button>
+          <button type="button" class="filter-pill" data-filter="coklat">Nuansa Coklat</button>
+          <button type="button" class="filter-pill" data-filter="abu">Nuansa Abu</button>
+          <button type="button" class="filter-pill" data-filter="kalem">Sifat Kalem</button>
+          <button type="button" class="filter-pill" data-filter="aktif">Suka Bermain</button>
+        </div>
+        <div class="search-box">
+          <input type="search" id="catSearchInput" placeholder="Cari nama atau karakter kucing..." aria-label="Cari kucing" />
+        </div>
+      </div>
+
+      <!-- Cat Cards Grid -->
+      <div class="cats-grid" id="catsGrid"></div>
+      <div class="empty-state hidden" id="catsEmptyState">
+        <p>Tidak ada kucing yang cocok dengan pencarianmu. Coba tampilkan semua kucing ya!</p>
+        <button type="button" class="btn btn-secondary" id="resetFilterBtn">Tampilkan Semua</button>
+      </div>
+    </section>
+
+    <!-- STEP 3: CLOSING / THANK YOU PAGE -->
+    <section class="stage container" id="step-3" aria-labelledby="closingHeading">
+      <div class="closing-wrapper">
+        <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+        <div class="closing-card">
+          <div class="closing-logo-badge" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" width="56" height="56">
+              <circle cx="32" cy="32" r="30" fill="#EFE9E0" stroke="#7A5C48" stroke-width="2.2" />
+              <path d="M21 28L19 16L29 22" fill="#5C4738" stroke="#5C4738" stroke-width="2" stroke-linejoin="round" />
+              <path d="M43 28L45 16L35 22" fill="#5C4738" stroke="#5C4738" stroke-width="2" stroke-linejoin="round" />
+              <ellipse cx="32" cy="32" rx="13.5" ry="11.5" fill="#5C4738" />
+              <ellipse cx="32" cy="35.5" rx="7.5" ry="5.5" fill="#EDE5DB" />
+              <path d="M24.5 30.5C25.5 29 27.5 29 28.5 30.5" stroke="#F6F2EC" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M35.5 30.5C36.5 29 38.5 29 39.5 30.5" stroke="#F6F2EC" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M30.5 34.2H33.5L32 36L30.5 34.2Z" fill="#8C6652" />
+              <path d="M29.2 37.3C30.2 38.4 31.4 38.4 32 37.2C32.6 38.4 33.8 38.4 34.8 37.3" stroke="#5C4738" stroke-width="1.4" stroke-linecap="round" />
+              <path d="M21 43.5C23.5 48 40.5 48 43 43.5C40.5 40.5 23.5 40.5 21 43.5Z" fill="#6E6A66" />
+            </svg>
+          </div>
+
+          <span class="step-badge">Adopsi Berhasil Dicatat</span>
+          <h2 id="closingHeading">Terima Kasih Telah Mengadopsi di roundaroundstraycat!</h2>
+          <p class="closing-message" id="closingMessage">
+            Terima kasih banyak sudah membuka hati dan rumahmu untuk mengadopsi kucing jalanan kami.
+          </p>
+
+          <!-- Adoption Certificate / Summary Box -->
+          <div class="adoption-certificate" id="adoptionCertificate">
+            <div class="cert-cat-photo-wrap">
+              <img id="closingCatImage" src="" alt="Foto kucing yang diadopsi" />
+              <span class="cert-cat-tag" id="closingCatNameTag">Kopi</span>
+            </div>
+
+            <div class="cert-details">
+              <div class="cert-header-line">
+                <span class="cert-brand">roundaroundstraycat • Bukti Adopsi</span>
+                <span class="cert-ref" id="closingRefId">RASC-2026-0001</span>
+              </div>
+
+              <h3 id="closingSummaryTitle">Kopi resmi menemukan rumah barunya</h3>
+
+              <dl class="cert-grid">
+                <div>
+                  <dt>Nama Pengadopsi</dt>
+                  <dd id="certAdopterName">—</dd>
+                </div>
+                <div>
+                  <dt>Kucing Pilihan</dt>
+                  <dd id="certCatName">—</dd>
+                </div>
+                <div>
+                  <dt>Domisili</dt>
+                  <dd id="certCity">—</dd>
+                </div>
+                <div>
+                  <dt>WhatsApp</dt>
+                  <dd id="certPhone">—</dd>
+                </div>
+                <div>
+                  <dt>Email</dt>
+                  <dd id="certEmail">—</dd>
+                </div>
+                <div>
+                  <dt>Tanggal</dt>
+                  <dd id="certDate">—</dd>
+                </div>
+              </dl>
+
+              <p class="cert-footnote">
+                Tim relawan <strong>roundaroundstraycat</strong> akan segera menghubungi kamu melalui WhatsApp untuk koordinasi serah terima dan panduan adaptasi hari pertama.
+              </p>
+            </div>
+          </div>
+
+          <div class="closing-actions">
+            <button type="button" class="btn btn-primary" id="printCertBtn">
+              Cetak / Simpan Bukti Adopsi
+            </button>
+            <button type="button" class="btn btn-secondary" id="copySummaryBtn">
+              Salin Ringkasan
+            </button>
+            <button type="button" class="btn btn-ghost" id="adoptAnotherBtn">
+              Adopsi Kucing Lain
+            </button>
+          </div>
+          <p class="toast-inline" id="copyToast" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>roundaroundstraycat</strong> — Rumah sementara penuh hangat bagi kucing jalanan.
+      </div>
+      <div class="footer-note">
+        Adopt, don't shop. Setiap stray cat berhak disayangi.
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
